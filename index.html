@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Under the Trees</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div id="sidebar">
+  <h1>Snow Under the Trees</h1>
+  <p>Snowpack and forest canopy in the Sierra Madre above the Little Snake River Valley. Click a station, a harvest area or anywhere on the map.</p>
+
+  <h2>SNOTEL stations</h2>
+  <div id="stationList"></div>
+
+  <h2>Compare stations</h2>
+  <table id="compareTable">
+    <thead>
+      <tr><th>Station</th><th>Elev ft</th><th>SWE in</th><th>Depth in</th><th>Canopy %</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p class="small">Click a row to zoom to that station. Canopy is the average tree cover within 500 meters of the station.</p>
+
+  <h2>Map layers</h2>
+  <label><input type="checkbox" id="canopyBox" checked> Tree canopy cover</label>
+  <label><input type="checkbox" id="snowBox"> NOAA snow depth</label>
+  <label><input type="checkbox" id="harvestBox" checked> Timber harvest areas</label>
+  <label><input type="checkbox" id="oldHarvestBox"> Only show harvests from 2021 or earlier</label>
+
+  <h2>Data dates</h2>
+  <p id="snowDate">Snow data loading...</p>
+  <p>Tree canopy from 2021</p>
+  <p>Harvests after 2021 are dashed because the 2021 canopy layer does not show them yet</p>
+
+  <h2>Legend</h2>
+  <p><span class="swatch" style="background:#2166ac"></span>SNOTEL station</p>
+  <p><span class="swatch" style="background:#1b7837"></span>Dense canopy</p>
+  <p><span class="swatch" style="background:#d9f0d3"></span>Open canopy</p>
+  <p><span class="swatch" style="background:none;border:2px solid #e66101"></span>Clearcut</p>
+  <p><span class="swatch" style="background:none;border:2px solid #5e3c99"></span>Thin or partial cut</p>
+  <p><span class="swatch" style="background:none;border:2px dashed #555"></span>Harvest after 2021</p>
+
+  <h2>Data sources</h2>
+  <p class="small">
+    <a href="https://wcc.sc.egov.usda.gov/awdbRestApi/v3/api-docs" target="_blank">USDA NRCS SNOTEL</a>,
+    <a href="https://www.mrlc.gov/data-services-page" target="_blank">NLCD Tree Canopy Cover</a>,
+    <a href="https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TimberHarvest_01/MapServer" target="_blank">USFS Timber Harvest</a>,
+    <a href="https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer" target="_blank">NOAA NOHRSC Snow Analysis</a>
+  </p>
+</div>
+<div id="map"></div>
+<script src="script.js"></script>
+</body>
+</html>

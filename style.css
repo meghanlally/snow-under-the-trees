@@ -1,0 +1,17 @@
+body { margin: 0; font-family: Arial, sans-serif; display: flex; height: 100vh; color: #1f2a33; }
+#sidebar { width: 340px; padding: 14px; background: #f4f7f9; overflow-y: auto; border-right: 1px solid #cfd8de; }
+#map { flex: 1; }
+h1 { font-size: 20px; margin: 0 0 4px 0; color: #1d4e6e; }
+h2 { font-size: 15px; margin: 16px 0 6px 0; }
+p { font-size: 13px; margin: 0 0 4px 0; }
+.small { font-size: 12px; color: #4a5a66; }
+a { color: #1d4e6e; }
+.stationBtn { display: block; width: 100%; text-align: left; padding: 7px; margin: 4px 0; border: 1px solid #9fb3c1; background: white; border-radius: 4px; font-size: 13px; cursor: pointer; }
+.stationBtn:hover, .stationBtn:focus { background: #dcebf5; }
+label { display: block; font-size: 13px; margin: 4px 0; }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: middle; border: 1px solid #555; }
+#compareTable { width: 100%; border-collapse: collapse; font-size: 12px; background: white; }
+#compareTable th, #compareTable td { border: 1px solid #cfd8de; padding: 4px; text-align: left; }
+#compareTable th { background: #1d4e6e; color: white; }
+#compareTable tbody tr { cursor: pointer; }
+#compareTable tbody tr:hover { background: #dcebf5; }
